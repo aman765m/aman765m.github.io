@@ -6,94 +6,134 @@
   <title>Aman Singh · Robotics &amp; Embedded Systems</title>
   <meta name="description" content="Aman Singh: MS student at IIT Madras working on robotic manipulation of deformable objects. Hardware, embedded control and robotics projects.">
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23161b22'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23e3b341' font-family='monospace'>AS</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2312a08c'/><text x='50' y='66' font-size='46' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'>AS</text></svg>">
 </head>
 <body>
   <nav class="top">
     <div class="wrap">
       <a class="brand" href="./">Aman Singh</a>
       <div class="links">
-        <a href="#about">About</a>
         <a href="#projects">Projects</a>
-        <a href="#earlier">Earlier builds</a>
+        <a href="#earlier">Builds</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
   </nav>
 
   <header class="hero">
-    <div class="wrap">
-      <div class="kicker">Robotics · Controls · Embedded hardware</div>
-      <h1>Aman Singh</h1>
-      <p class="lead">MS student at IIT Madras working on robotic manipulation of deformable objects. I like building the whole stack myself, from the PCB and firmware up to the controller.</p>
-      <div class="chips">
-        <span class="chip">PCB design (KiCad)</span>
-        <span class="chip">Motor control</span>
-        <span class="chip">TI C2000 firmware</span>
-        <span class="chip">Teleoperation</span>
-        <span class="chip">Data-driven control</span>
-        <span class="chip">Motion planning</span>
+    <div class="wrap hero2">
+      <div>
+        <div class="kicker">Robotics · Controls · Embedded hardware</div>
+        <h1 class="big">Building robots <em>from the PCB</em> <em class="c">up.</em></h1>
+        <p class="lead">I'm Aman, an MS student at IIT Madras working on robotic manipulation of deformable objects. Outside the lab I design my own motor drivers and actuators.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projects">See projects →</a>
+          <a class="btn" href="mailto:aman765m@gmail.com">Email me</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <video autoplay loop muted playsinline preload="metadata" poster="assets/img/alpha-motor-openloop.webp"><source src="assets/video/alpha-motor-openloop.mp4" type="video/mp4"></video>
+        <span class="badge">Alpha driver spinning a BLDC motor</span>
       </div>
     </div>
   </header>
 
   <section id="about">
     <div class="wrap">
-      <h2><span class="num">01</span>About</h2>
-      <p>My MS research at IIT Madras is on manipulating deformable objects such as ropes and cloth, where the object's shape changes as you handle it. I'm also learning data-driven control, motion planning, reinforcement learning and classical control.</p>
-      <p>Outside the lab I design robot hardware from scratch. Right now that's <b>Alpha</b>, a BLDC motor driver I designed, assembled and brought up myself. It's the first part of a plan for force-feedback (bilateral) teleoperation: one actuator copies another, and each side feels the force on the other.</p>
+      <h2><span class="num">01</span>What I work on</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <svg viewBox="0 0 24 24"><path d="M3 16c3-6 5 4 9-2s5 2 9-4"/><circle cx="3" cy="16" r="1.2"/><circle cx="21" cy="10" r="1.2"/></svg>
+          <h3>Research</h3>
+          <p>Manipulating deformable objects such as rope and cloth</p>
+        </div>
+        <div class="pillar">
+          <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+          <h3>Hardware</h3>
+          <p>PCBs designed in KiCad and assembled by hand</p>
+        </div>
+        <div class="pillar">
+          <svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
+          <h3>Firmware</h3>
+          <p>Real-time motor control on TI C2000</p>
+        </div>
+        <div class="pillar">
+          <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+          <h3>Control</h3>
+          <p>Data-driven control, RL, motion planning</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="projects">
     <div class="wrap">
-      <h2><span class="num">02</span>Projects</h2>
+      <h2><span class="num">02</span>Featured project</h2>
       <a class="card" href="projects/alpha.html">
         <img src="assets/img/alpha-board-hand.webp" alt="The assembled Alpha motor driver board held in hand">
         <div class="body">
-          <div class="status">● IN PROGRESS · motor spinning, current sensing calibrated</div>
+          <div class="status">● IN PROGRESS</div>
           <h3>Alpha: 3-phase BLDC motor driver</h3>
-          <p class="muted">A 4-layer board built around a TI C2000 F280025C and a DRV8323 gate driver. I did the schematic, layout and hand assembly on a DIY hotplate, then brought it up from first blink to open-loop six-step commutation with calibrated phase-current sensing.</p>
-          <span class="more">Read the build story →</span>
+          <p class="muted">I designed it from a blank schematic, reflowed it on a hotplate I built myself, and debugged it up to a spinning motor.</p>
+          <div class="metrics">
+            <div class="metric"><b>4-layer</b><span>KiCad PCB</span></div>
+            <div class="metric"><b>C2000</b><span>F280025C MCU</span></div>
+            <div class="metric"><b>20 kHz</b><span>PWM + current loop</span></div>
+            <div class="metric"><b>5</b><span>bugs found and fixed</span></div>
+          </div>
+          <div class="tags"><span class="tag">KiCad</span><span class="tag">DRV8323</span><span class="tag">Embedded C</span><span class="tag">Python tools</span><span class="tag c">DIY reflow</span></div>
+          <span class="more" style="margin-top:1rem">Read the build story →</span>
         </div>
       </a>
+      <ol class="road">
+        <li class="done">Motor driver<small>Alpha v1</small></li>
+        <li class="now">FOC<small>encoder-based</small></li>
+        <li>QDD actuator<small>quasi-direct drive</small></li>
+        <li>Bilateral teleop<small>force feedback</small></li>
+      </ol>
     </div>
   </section>
 
   <section id="earlier">
     <div class="wrap">
       <h2><span class="num">03</span>Earlier builds</h2>
-      <p class="muted">Smaller projects, mostly Arduino builds from the middle of my B.Tech. I built them quickly out of whatever I had on hand: servos, cardboard, MDF, LED strips and breadboards.</p>
+      <p class="muted">Quick Arduino and ESP32 builds from my B.Tech.</p>
       <div class="vgrid">
         <figure class="vcard">
           <video controls muted preload="none" playsinline poster="assets/img/led-clock.webp"><source src="assets/video/led-clock-test.mp4" type="video/mp4"></video>
           <h3>RGB 7-segment wall clock</h3>
-          <p>I cut WS2812B addressable LED strips into segments and wired them into four 7-segment digits. An ESP32 drives the LEDs and gets the time online over Wi-Fi. The picture shows the finished display, and the video is an earlier test cycling through the digits.</p>
+          <p>WS2812B strips cut into four digits, with the time fetched online.</p>
+          <div class="tags"><span class="tag">ESP32</span><span class="tag">WS2812B</span><span class="tag">Wi-Fi</span></div>
         </figure>
         <figure class="vcard">
           <video controls preload="none" playsinline poster="assets/img/robotic-arm.webp"><source src="assets/video/robotic-arm.mp4" type="video/mp4"></video>
           <h3>Servo robotic arm</h3>
-          <p>A servo-driven arm on a rotating turntable base, with a gripper that picks objects up and places them.</p>
+          <p>A pick-and-place arm with a gripper on a rotating base.</p>
+          <div class="tags"><span class="tag">Arduino</span><span class="tag">Servos</span></div>
         </figure>
         <figure class="vcard">
           <video controls preload="none" playsinline poster="assets/img/gimbal.webp"><source src="assets/video/gimbal.mp4" type="video/mp4"></video>
           <h3>Single-axis phone gimbal</h3>
-          <p>The phone sends its tilt over Bluetooth, and a servo rotates the other way to keep it level. I built the companion app in MIT App Inventor.</p>
+          <p>The phone sends its tilt over Bluetooth and a servo counter-rotates.</p>
+          <div class="tags"><span class="tag">Bluetooth</span><span class="tag">App Inventor</span></div>
         </figure>
         <figure class="vcard">
           <video controls preload="none" playsinline poster="assets/img/dough-detector.webp"><source src="assets/video/dough-detector.mp4" type="video/mp4"></video>
           <h3>Perfect Dough Detector</h3>
-          <p>A moisture probe records a reference dough (Mom's), then checks yours against it and reports the verdict on an LCD.</p>
+          <p>A moisture probe compares your dough with Mom's.</p>
+          <div class="tags"><span class="tag">Sensors</span><span class="tag">LCD</span></div>
         </figure>
         <figure class="vcard">
           <video controls preload="none" playsinline poster="assets/img/toddo-phone.webp"><source src="assets/video/toddo-phone.mp4" type="video/mp4"></video>
           <h3>Toddo Phone</h3>
-          <p>A toy with a joystick and an 8×8 LED matrix. Each push direction shows a different pattern on the matrix.</p>
+          <p>A toy where a joystick draws patterns on an 8×8 LED matrix.</p>
+          <div class="tags"><span class="tag">Arduino</span><span class="tag">LED matrix</span></div>
         </figure>
         <figure class="vcard">
           <video controls preload="none" playsinline poster="assets/img/line-follower.webp"><source src="assets/video/line-follower.mp4" type="video/mp4"></video>
           <h3>Line-following robot (2019)</h3>
-          <p>A differential-drive robot with an Arduino Uno and IR sensors that follows a white line around an arena.</p>
+          <p>A differential-drive robot that follows a line using IR sensors.</p>
+          <div class="tags"><span class="tag">Arduino Uno</span><span class="tag">IR sensors</span></div>
         </figure>
       </div>
     </div>
@@ -101,12 +141,15 @@
 
   <section id="contact">
     <div class="wrap">
-      <h2><span class="num">04</span>Contact</h2>
-      <ul class="contact-list">
-        <li><span>Email</span><a href="mailto:aman765m@gmail.com">aman765m@gmail.com</a></li>
-        <li><span>GitHub</span><a href="https://github.com/aman765m">github.com/aman765m</a></li>
-        <!--LINKEDIN-->
-      </ul>
+      <div class="cta">
+        <h2>Let's talk robots</h2>
+        <p class="muted">Happy to chat about robotics, motor control or research.</p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:aman765m@gmail.com">aman765m@gmail.com</a>
+          <a class="btn" href="https://github.com/aman765m">GitHub</a>
+          <!--LINKEDIN-->
+        </div>
+      </div>
     </div>
   </section>
 

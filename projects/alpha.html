@@ -6,7 +6,7 @@
   <title>Alpha: BLDC Motor Driver · Aman Singh</title>
   <meta name="description" content="Alpha is a 3-phase BLDC motor driver built around a TI C2000 F280025C and a DRV8323, designed, assembled and brought up from scratch.">
   <link rel="stylesheet" href="../assets/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23161b22'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23e3b341' font-family='monospace'>AS</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2312a08c'/><text x='50' y='66' font-size='46' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'>AS</text></svg>">
 </head>
 <body>
   <nav class="top">
@@ -23,9 +23,24 @@
 
   <header class="proj-hero">
     <div class="wrap">
-      <div class="kicker mono" style="color:var(--accent);font-size:.85rem;letter-spacing:.08em">PROJECT · HARDWARE + FIRMWARE</div>
-      <h1>Alpha: a 3-phase BLDC motor driver, from schematic to spinning motor</h1>
-      <p class="muted" style="font-size:1.1rem;max-width:720px">I designed this board from a blank schematic, assembled it by hand on a hotplate I built myself, and brought it up one fault at a time. The motor now spins under open-loop six-step commutation, with phase currents sampled at 20 kHz. The next step is field-oriented control.</p>
+      <div class="kicker">Project · Hardware + firmware</div>
+      <h1>Alpha: a 3-phase BLDC motor driver</h1>
+      <p class="muted" style="font-size:1.1rem;max-width:720px">Designed from a blank schematic, reflowed on a DIY hotplate, and brought up one fault at a time. It now spins a motor open-loop with calibrated phase-current sensing.</p>
+      <div class="glance">
+        <div><h4>My role</h4><p>Everything: schematic, layout, assembly, firmware and tools</p></div>
+        <div><h4>Stack</h4><p>KiCad · C on TI C2000 · Python · Code Composer Studio</p></div>
+        <div><h4>Status</h4><p>Open-loop six-step running. Field-oriented control is next.</p></div>
+      </div>
+      <ol class="road">
+        <li class="done">Design</li>
+        <li class="done">Assembly</li>
+        <li class="done">First code</li>
+        <li class="done">Fault fixing</li>
+        <li class="done">PWM</li>
+        <li class="done">Six-step</li>
+        <li class="done">Current sense</li>
+        <li class="now">FOC</li>
+      </ol>
       <figure>
         <img src="../assets/img/alpha-board-top.webp" alt="The assembled Alpha v1.0 motor driver board with its XT30 power connector and JTAG ribbon cable">
         <figcaption>Alpha v1.0, fully assembled.</figcaption>
@@ -36,19 +51,64 @@
   <section id="design">
     <div class="wrap">
       <h2><span class="num">01</span>Design</h2>
-      <p>Alpha is meant to become the joint driver for a force-feedback actuator, so I wanted a real-time MCU, a proper gate driver and current sensing on every phase, all on one compact board.</p>
+      <p>Alpha will drive one joint of a force-feedback actuator. That needs a real-time MCU, a proper gate driver and current sensing on every phase, all on one compact board.</p>
+      <figure>
+        <svg class="dg" viewBox="0 0 960 360" role="img" aria-label="Block diagram: the F280025C MCU sends 6 PWM signals to the DRV8323 gate driver, which drives three MOSFET half-bridges and the motor. Shunt currents and the AS5600 encoder angle are fed back to the MCU.">
+          <defs>
+            <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#12a08c"/></marker>
+            <marker id="a1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff8a65"/></marker>
+            <marker id="a1g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b9c3c0"/></marker>
+          </defs>
+          <!-- wires -->
+          <path class="lng" d="M80 76V130"/>
+          <path class="lnc" d="M755 76V128" marker-end="url(#a1c)"/>
+          <path class="lnc" d="M670 48H450V128" marker-end="url(#a1c)"/>
+          <path class="lnc dash" d="M400 130V100H200V128" marker-end="url(#a1c)"/>
+          <path class="ln" d="M230 160H348" marker-end="url(#a1)"/>
+          <path class="ln" d="M350 195H232" marker-end="url(#a1)"/>
+          <path class="ln" d="M550 160H668" marker-end="url(#a1)"/>
+          <path class="ln" d="M670 195H552" marker-end="url(#a1)"/>
+          <path class="lnc" d="M840 160H878M840 175H878M840 190H878"/>
+          <path class="lng dash" d="M910 207V308H840"/>
+          <path class="ln" d="M670 308H130V222" marker-end="url(#a1)"/>
+          <!-- labels -->
+          <text class="lc" x="560" y="40" text-anchor="middle">supply</text>
+          <text class="lc" x="300" y="93" text-anchor="middle">3.3 V logic rail</text>
+          <text class="l" x="290" y="152" text-anchor="middle">6× PWM</text>
+          <text class="l" x="290" y="214" text-anchor="middle">nFAULT · 3× current</text>
+          <text class="l" x="610" y="152" text-anchor="middle">gate drive</text>
+          <text class="l" x="610" y="214" text-anchor="middle">shunt sense</text>
+          <text class="l" x="400" y="300" text-anchor="middle">rotor angle (analog + I²C)</text>
+          <text class="s" x="860" y="153">A B C</text>
+          <!-- blocks -->
+          <rect class="box" x="30" y="20" width="200" height="56" rx="12"/>
+          <text class="t" x="130" y="44">Interfaces</text><text class="s" x="130" y="63">JTAG · UART · I²C · FSI/LVDS</text>
+          <rect class="box" x="670" y="20" width="170" height="56" rx="12"/>
+          <text class="t" x="755" y="44">DC bus in</text><text class="s" x="755" y="63">XT30 · reverse-polarity FET</text>
+          <rect class="hl" x="30" y="130" width="200" height="90" rx="14"/>
+          <text class="t" x="130" y="164">F280025C</text><text class="s" x="130" y="186">C2000 MCU · 100 MHz</text><text class="s" x="130" y="204">ADC · ePWM · trip zone</text>
+          <rect class="box" x="350" y="130" width="200" height="90" rx="14"/>
+          <text class="t" x="450" y="164">DRV8323RH</text><text class="s" x="450" y="186">gate driver + buck</text><text class="s" x="450" y="204">3× current-sense amp</text>
+          <rect class="warm" x="670" y="130" width="170" height="90" rx="14"/>
+          <text class="t" x="755" y="164">3 half-bridges</text><text class="s" x="755" y="186">6× NVTFS5C670NL</text><text class="s" x="755" y="204">5 mΩ shunt per phase</text>
+          <circle class="hl" cx="910" cy="175" r="32"/><text class="t" x="910" y="181">M</text>
+          <rect class="box" x="670" y="280" width="170" height="56" rx="12"/>
+          <text class="t" x="755" y="304">AS5600</text><text class="s" x="755" y="323">magnetic encoder</text>
+        </svg>
+        <figcaption>System block diagram.</figcaption>
+      </figure>
       <table class="spec">
         <tr><td>MCU</td><td>TI TMS320F280025C (C2000, 100 MHz, 64-pin LQFP)</td></tr>
-        <tr><td>Gate driver</td><td>TI DRV8323RH, hardware-configured: 6-PWM mode, built-in buck for the logic rail, three current-sense amplifiers</td></tr>
-        <tr><td>Power stage</td><td>6× NVTFS5C670NL MOSFETs, a 5 mΩ low-side shunt on each phase, reverse-battery protection FET</td></tr>
-        <tr><td>Sensing</td><td>Phase and bus voltage dividers, 3 phase currents, AS5600 magnetic encoder (analog + I²C)</td></tr>
-        <tr><td>Interfaces</td><td>JTAG, UART, I²C, and FSI over LVDS on an FPC connector (for linking several drivers)</td></tr>
-        <tr><td>PCB</td><td>4 layers, designed in KiCad</td></tr>
+        <tr><td>Gate driver</td><td>TI DRV8323RH in hardware mode: 6-PWM, built-in buck, 3 current-sense amps</td></tr>
+        <tr><td>Power stage</td><td>6× NVTFS5C670NL, a 5 mΩ low-side shunt per phase, reverse-battery FET</td></tr>
+        <tr><td>Sensing</td><td>Phase and bus voltages, 3 phase currents, AS5600 encoder</td></tr>
+        <tr><td>Interfaces</td><td>JTAG, UART, I²C, FSI over LVDS (to chain several drivers)</td></tr>
+        <tr><td>PCB</td><td>4 layers, KiCad</td></tr>
       </table>
       <div class="grid2">
         <figure>
           <img src="../assets/img/alpha-top.webp" alt="Top view render of the Alpha PCB">
-          <figcaption>Top view: MCU and LVDS transceivers on the left, gate driver in the middle, power stage and shunts on the right.</figcaption>
+          <figcaption>Layout: MCU left, gate driver centre, power stage right.</figcaption>
         </figure>
         <figure>
           <img src="../assets/img/alpha-board-back.webp" alt="Back of the assembled Alpha board showing the Alpha v1.0 logo">
@@ -61,23 +121,55 @@
   <section id="build">
     <div class="wrap">
       <h2><span class="num">02</span>Fabrication &amp; assembly</h2>
-      <p>The bare PCBs were fabricated, and I assembled the board myself. For reflow I built a DIY hotplate: an upturned household electric iron for heat, a temperature sensor for feedback, and an Arduino switching a relay to follow a solder-paste profile.</p>
-      <p>I assembled the board in two passes. The first pass was the logic section (MCU, gate driver, regulators), so I could power it up and program it before committing the power parts. The second pass added the MOSFETs, shunts and bulk capacitors.</p>
+      <p>I had the bare PCBs made and assembled the board myself. There was no reflow oven, so I built a hotplate:</p>
+      <figure>
+        <svg class="dg" viewBox="0 0 960 215" role="img" aria-label="DIY hotplate control loop: an Arduino switches a relay, which powers an upturned electric iron that heats the PCB; a temperature sensor feeds the temperature back to the Arduino.">
+          <defs>
+            <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12a08c"/></marker>
+            <marker id="a2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff8a65"/></marker>
+          </defs>
+          <path class="ln" d="M200 75H258" marker-end="url(#a2)"/>
+          <path class="lnc" d="M430 75H488" marker-end="url(#a2c)"/>
+          <path class="lnc" d="M660 75H718" marker-end="url(#a2c)"/>
+          <path class="ln dash" d="M805 110V170H587" marker-end="url(#a2)"/>
+          <path class="ln dash" d="M375 170H115V112" marker-end="url(#a2)"/>
+          <text class="l" x="229" y="66" text-anchor="middle">on/off</text>
+          <text class="lc" x="459" y="66" text-anchor="middle">mains</text>
+          <text class="lc" x="689" y="66" text-anchor="middle">heat</text>
+          <text class="l" x="245" y="162" text-anchor="middle">feedback</text>
+          <rect class="hl" x="30" y="40" width="170" height="70" rx="14"/>
+          <text class="t" x="115" y="70">Arduino</text><text class="s" x="115" y="90">follows reflow profile</text>
+          <rect class="box" x="260" y="40" width="170" height="70" rx="14"/>
+          <text class="t" x="345" y="70">Relay</text><text class="s" x="345" y="90">bang-bang switching</text>
+          <rect class="warm" x="490" y="40" width="170" height="70" rx="14"/>
+          <text class="t" x="575" y="70">Electric iron</text><text class="s" x="575" y="90">upturned as a hotplate</text>
+          <rect class="box" x="720" y="40" width="170" height="70" rx="14"/>
+          <text class="t" x="805" y="70">PCB + paste</text><text class="s" x="805" y="90">on the sole plate</text>
+          <rect class="box" x="377" y="146" width="208" height="48" rx="12"/>
+          <text class="t" x="481" y="175">Temperature sensor</text>
+        </svg>
+        <figcaption>The DIY hotplate is a closed loop: sensor → Arduino → relay → iron.</figcaption>
+      </figure>
+      <div class="flow">
+        <div class="hl"><b>① Logic pass</b><span>MCU, gate driver, regulators</span></div><i>→</i>
+        <div><b>② Power up &amp; program</b><span>check it's alive first</span></div><i>→</i>
+        <div class="hl"><b>③ Power pass</b><span>MOSFETs, shunts, bulk caps</span></div>
+      </div>
       <div class="grid3">
         <figure>
           <video class="portrait" controls muted playsinline preload="none" poster="../assets/img/alpha-reflow-1.webp"><source src="../assets/video/alpha-reflow-1.mp4" type="video/mp4"></video>
-          <figcaption>Pass 1: reflowing the logic section on the hotplate (8× speed). The relay module in front switches the iron.</figcaption>
+          <figcaption>Pass 1 reflow (8×). The relay is in front.</figcaption>
         </figure>
         <figure>
           <img class="portrait" src="../assets/img/alpha-paste.webp" alt="Alpha board with the logic section soldered and solder paste on the power-stage pads">
-          <figcaption>The logic section done, with paste on the power-stage pads for pass 2.</figcaption>
+          <figcaption>Logic done, paste on for pass 2.</figcaption>
         </figure>
         <figure>
           <video class="portrait" controls muted playsinline preload="none" poster="../assets/img/alpha-reflow-2.webp"><source src="../assets/video/alpha-reflow-2.mp4" type="video/mp4"></video>
-          <figcaption>Pass 2: the power stage and capacitors (8× speed).</figcaption>
+          <figcaption>Pass 2: power stage (8×).</figcaption>
         </figure>
       </div>
-      <p>It worked, but not perfectly. A few joints on the MCU's fine-pitch QFP came out dry. That one flaw caused several of the "mystery" faults later in bring-up.</p>
+      <p>The catch: bang-bang heating left a few <b>dry joints on the MCU's fine-pitch QFP</b>. They caused several of the "mystery" faults later on.</p>
     </div>
   </section>
 
@@ -87,58 +179,155 @@
 
       <div class="stage">
         <h3>First signs of life</h3>
-        <p>I set up TI's Code Composer Studio and C2000Ware, then got the user LED blinking. When the JTAG link later stopped answering, I didn't let it block progress. I used the chip's ROM <b>SCI (UART) boot mode</b> and wrote small Python tools to load programs into RAM over serial and to program flash through TI's flash kernel. Later I added a "soft entry" command, so a running program can jump back into the bootloader without pressing any buttons.</p>
+        <p>The LED blinked from Code Composer Studio. When JTAG later stopped answering, I worked around it instead of waiting:</p>
+        <div class="flow">
+          <div><b>JTAG drops out</b><span>debug link unreliable</span></div><i>→</i>
+          <div class="hl"><b>ROM SCI boot</b><span>load over UART instead</span></div><i>→</i>
+          <div class="hl"><b>Python tools</b><span>RAM loader + flash kernel</span></div><i>→</i>
+          <div class="hl"><b>"BOOT!" soft entry</b><span>re-flash with no buttons</span></div>
+        </div>
         <div class="grid3">
           <figure>
             <img class="portrait" src="../assets/img/alpha-first-power.webp" alt="Half-assembled Alpha board in helping hands with its status LED lit">
-            <figcaption>First power-up of the logic section.</figcaption>
+            <figcaption>First power-up, logic section only.</figcaption>
           </figure>
           <figure>
             <video class="portrait" controls muted playsinline preload="none" poster="../assets/img/alpha-first-flash.webp"><source src="../assets/video/alpha-first-flash.mp4" type="video/mp4"></video>
-            <figcaption>First program loaded from Code Composer Studio, using the LaunchPad's XDS110 as the debug probe.</figcaption>
+            <figcaption>First program, via the LaunchPad's XDS110.</figcaption>
           </figure>
           <figure>
             <video class="portrait" autoplay loop muted playsinline preload="metadata" poster="../assets/img/alpha-assembled.webp"><source src="../assets/video/alpha-assembled.mp4" type="video/mp4"></video>
-            <figcaption>The fully assembled board, still running the blink test after pass 2.</figcaption>
+            <figcaption>Fully assembled, still blinking.</figcaption>
           </figure>
         </div>
       </div>
 
       <div class="stage">
         <h3>Chasing faults</h3>
-        <p>Most of bring-up was methodical fault-finding: forming a hypothesis, measuring, and changing one thing at a time. The main issues:</p>
-        <div class="bug"><b>Dry QFP joints.</b> These caused an intermittent crystal, an ADC that gave erratic readings, and an LED that only lit when I pressed on the chip. <span class="fix">Fix: reflowing the whole MCU with flux.</span> The crystal then started 10 out of 10 times and the ADC read correctly.</div>
-        <div class="bug"><b>ESD clamp symbol error.</b> The signals on the RCLAMP0544 ESD clamps were routed to NC pins, which left JTAG, reset and UART open. <span class="fix">Fix: hand bridges across the clamps.</span></div>
-        <div class="bug"><b>Gate driver faulting on every low-side turn-on.</b> The 0 Ω links that tie the current-sense inputs to the shunts weren't populated, so the DRV8323's protection saw floating inputs and shut the gates off. <span class="fix">Fix: fitting the links.</span></div>
-        <div class="bug"><b>Floating ADC reference.</b> VREFLO wasn't connected to ground. <span class="fix">Fix: wiring it to GND and running the ADC from an external 3.3 V reference.</span></div>
-        <div class="bug"><b>Op-amp pinout mismatch.</b> The buffers that were fitted used a different pinout from the footprint. <span class="fix">Fix: bypassing them with jumpers.</span> The divider now feeds the ADC directly.</div>
+        <p>I fixed them one at a time: form a hypothesis, measure, change one thing.</p>
+        <div class="bugs">
+          <div class="bugc"><h4>Dry QFP joints</h4><dl>
+            <dt class="sy">Symptom</dt><dd>Crystal starts only sometimes, erratic ADC, an LED that lit only when I pressed the chip</dd>
+            <dt class="ca">Cause</dt><dd>Uneven hotplate reflow</dd>
+            <dt class="fx">Fix</dt><dd>Reflowed the MCU with flux. The crystal now starts 10 times out of 10.</dd></dl></div>
+          <div class="bugc"><h4>ESD clamp symbol</h4><dl>
+            <dt class="sy">Symptom</dt><dd>JTAG, reset and UART not connected</dd>
+            <dt class="ca">Cause</dt><dd>Signals routed to NC pins of the RCLAMP0544</dd>
+            <dt class="fx">Fix</dt><dd>Hand-soldered bridges across the clamps</dd></dl></div>
+          <div class="bugc"><h4>nFAULT on every low-side turn-on</h4><dl>
+            <dt class="sy">Symptom</dt><dd>Gate driver shuts down</dd>
+            <dt class="ca">Cause</dt><dd>0 Ω sense links left unpopulated, so the sense inputs floated</dd>
+            <dt class="fx">Fix</dt><dd>Fitted the links</dd></dl></div>
+          <div class="bugc"><h4>Floating ADC reference</h4><dl>
+            <dt class="sy">Symptom</dt><dd>ADC returns the same value on every channel</dd>
+            <dt class="ca">Cause</dt><dd>VREFLO not tied to GND</dd>
+            <dt class="fx">Fix</dt><dd>Grounded it and switched to an external 3.3 V reference</dd></dl></div>
+          <div class="bugc"><h4>Op-amp pinout</h4><dl>
+            <dt class="sy">Symptom</dt><dd>Voltage readings pinned near 3.2 V</dd>
+            <dt class="ca">Cause</dt><dd>The fitted part's pinout didn't match the footprint</dd>
+            <dt class="fx">Fix</dt><dd>Bypassed the buffers with jumpers</dd></dl></div>
+        </div>
         <!--MEDIA:faults-->
       </div>
 
       <div class="stage">
         <h3>Power stage &amp; PWM</h3>
-        <p>I tested each half-bridge on its own (high, low, Hi-Z) and confirmed all three switch cleanly with no faults. Then I set up 20 kHz center-aligned complementary PWM with 300 ns dead time. The gate driver's nFAULT line goes into an ePWM trip zone, so any fault shuts the PWM off in hardware within one cycle. I tested that trip by deliberately shorting nFAULT while the PWM was running.</p>
+        <p>I tested each half-bridge on its own first. Then I set up 20 kHz center-aligned complementary PWM. nFAULT is wired to the ePWM trip zone, and I tested that by shorting nFAULT while the PWM was running.</p>
+        <figure>
+          <svg class="dg" viewBox="0 0 900 280" role="img" aria-label="PWM timing: triangle carrier, complementary high-side and low-side gate signals separated by dead time, and an nFAULT trip that turns both gates off.">
+            <text class="s" x="14" y="54" text-anchor="start">carrier</text>
+            <text class="s" x="14" y="122" text-anchor="start">high side</text>
+            <text class="s" x="14" y="177" text-anchor="start">low side</text>
+            <text class="s" x="14" y="232" text-anchor="start">nFAULT</text>
+            <rect x="124" y="100" width="8" height="90" fill="#ff8a65" opacity=".28"/>
+            <rect x="288" y="100" width="8" height="90" fill="#ff8a65" opacity=".28"/>
+            <path class="wave g" d="M80 56H860" stroke-dasharray="4 4"/>
+            <polyline class="wave g" points="80,80 210,20 340,80 470,20 600,80 730,20 860,80"/>
+            <path class="wave" d="M80 130H132V105H288V130H392V105H548V130H652V105H690V130H860"/>
+            <path class="wave" d="M80 160H124V185H296V160H384V185H556V160H644V185H860"/>
+            <path class="wave c" d="M80 215H690V240H860"/>
+            <path class="lnc dash" d="M690 12V250"/>
+            <text class="lc" x="136" y="203" text-anchor="start">↑ 300 ns dead time</text>
+            <text class="lc" x="698" y="268" text-anchor="start">trip → all gates off</text>
+            <text class="s" x="210" y="268">one 20 kHz period (50 µs)</text>
+            <path class="lng" d="M80 258H340"/>
+          </svg>
+          <figcaption>Complementary PWM with dead time (not to scale), and the hardware fault trip.</figcaption>
+        </figure>
         <!--MEDIA:pwm-->
       </div>
 
       <div class="stage">
         <h3>Motor running: open-loop six-step</h3>
-        <p>I wrote six-step commutation firmware: PWM on the high side with complementary switching, one low side held on, and the third phase floating. Commutation rate and duty cycle can be changed live over UART, and the motor spins as expected.</p>
+        <p>In each step one phase gets PWM on its high side, one low side is held on, and the third phase floats. I can change the rate and duty live over UART.</p>
+        <div class="six">
+          <div class="h"></div><div class="h">1</div><div class="h">2</div><div class="h">3</div><div class="h">4</div><div class="h">5</div><div class="h">6</div>
+          <div class="h">A</div><div class="p">+</div><div class="p">+</div><div>off</div><div class="n">−</div><div class="n">−</div><div>off</div>
+          <div class="h">B</div><div class="n">−</div><div>off</div><div class="p">+</div><div class="p">+</div><div>off</div><div class="n">−</div>
+          <div class="h">C</div><div>off</div><div class="n">−</div><div class="n">−</div><div>off</div><div class="p">+</div><div class="p">+</div>
+        </div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>high side PWM</span><span><i style="background:var(--coral)"></i>low side on</span><span><i style="background:#f1efe9"></i>floating</span></div>
         <figure>
           <video autoplay loop muted playsinline preload="metadata" poster="../assets/img/alpha-motor-openloop.webp"><source src="../assets/video/alpha-motor-openloop.mp4" type="video/mp4"></video>
-          <figcaption>A BLDC motor spinning under open-loop six-step commutation from Alpha.</figcaption>
+          <figcaption>Alpha spinning a BLDC motor open-loop.</figcaption>
         </figure>
       </div>
 
       <div class="stage">
         <h3>Phase current measurement</h3>
-        <p>Commutation and current sampling now run in an ADC interrupt at 20 kHz, triggered at the PWM center. When I compared the firmware readings against shunt voltages measured with a meter, the PCB's current-sense taps turned out <b>not to be Kelvin-connected</b>, so each phase picked up a different amount of copper resistance. I calibrated each phase separately, and the three phase currents now sum to within ±0.16 A at about 2.2 A.</p>
+        <p>The ADC samples at the PWM center, and the ISR runs at 20 kHz. When I checked the readings against a meter, the three phases disagreed. The sense taps on the PCB are <b>not Kelvin-connected</b>, so each phase also measures some copper:</p>
+        <figure>
+          <svg class="dg" viewBox="0 0 960 210" role="img" aria-label="Comparison: a Kelvin connection taps right at the shunt pads; the as-built board taps further along the copper, adding a per-phase copper resistance to the measurement.">
+            <text class="t" x="240" y="28">Kelvin tap (intended)</text>
+            <text class="t" x="720" y="28">As built</text>
+            <path d="M480 15V195" stroke="#ebe7de" stroke-width="2"/>
+            <!-- left -->
+            <path class="lng" d="M60 120H420" stroke-width="6"/>
+            <rect class="warm" x="200" y="106" width="80" height="28" rx="6"/>
+            <text class="s" x="240" y="125">5 mΩ</text>
+            <path class="ln" d="M206 106V62H215M274 106V62H265"/>
+            <rect class="hl" x="215" y="50" width="50" height="24" rx="6"/><text class="s" x="240" y="67">amp</text>
+            <text class="s" x="240" y="170">measures the shunt only</text>
+            <!-- right -->
+            <path class="lng" d="M540 120H900" stroke-width="6"/>
+            <path class="lnc" d="M600 120H680M760 120H840" stroke-width="6"/>
+            <rect class="warm" x="680" y="106" width="80" height="28" rx="6"/>
+            <text class="s" x="720" y="125">5 mΩ</text>
+            <path class="lnc" d="M600 120V62H695M840 120V62H745"/>
+            <rect class="hl" x="695" y="50" width="50" height="24" rx="6"/><text class="s" x="720" y="67">amp</text>
+            <text class="lc" x="640" y="148" text-anchor="middle">+ copper</text>
+            <text class="lc" x="800" y="148" text-anchor="middle">+ copper</text>
+            <text class="s" x="720" y="180">shunt + copper, different for each phase</text>
+          </svg>
+        </figure>
+        <figure>
+          <svg class="dg" viewBox="0 0 960 200" role="img" aria-label="Before calibration, the same series current read 3.15 A on phase A, 2.65 A on phase B and 3.6 A on phase C.">
+            <text class="t" x="480" y="30">Same current, three different readings (before calibration)</text>
+            <path class="lng" d="M120 50V170"/>
+            <text class="t" x="95" y="82" text-anchor="end">A</text><rect x="120" y="64" width="551" height="26" rx="6" fill="#12a08c"/><text class="l" x="681" y="82">3.15 A</text>
+            <text class="t" x="95" y="120" text-anchor="end">B</text><rect x="120" y="102" width="464" height="26" rx="6" fill="#7fcfc2"/><text class="l" x="594" y="120">2.65 A</text>
+            <text class="t" x="95" y="158" text-anchor="end">C</text><rect x="120" y="140" width="630" height="26" rx="6" fill="#ff8a65"/><text class="lc" x="760" y="158">3.6 A</text>
+            <text class="s" x="860" y="120">held step, 8% duty</text>
+          </svg>
+        </figure>
+        <p>A per-phase gain calibration brought them back in line.</p>
+        <div class="stats">
+          <div class="stat"><b>20 kHz</b><span>current sampling, synced to PWM</span></div>
+          <div class="stat"><b>±0.16 A</b><span>phase-current sum error at ~2.2 A</span></div>
+          <div class="stat"><b>1.36×</b><span>worst gain error before calibration (C vs B)</span></div>
+        </div>
         <!--MEDIA:current-->
       </div>
 
       <div class="stage next" id="next">
-        <h3>Next: field-oriented control → force-feedback teleop</h3>
-        <p>The next step is FOC, using the encoder rather than going sensorless, because a joint needs to hold torque at zero speed. After that the plan is a quasi-direct-drive actuator, then a pair of actuators for a 1-DOF bilateral teleoperation demo. Each side will run its own fast haptic loop, and a slower link will carry setpoints and forces between them.</p>
+        <h3>Next: FOC → force-feedback teleop</h3>
+        <p>I'll use encoder-based FOC rather than sensorless, because a joint has to hold torque at zero speed.</p>
+        <ol class="road">
+          <li class="done">Alpha v1<small>driver works</small></li>
+          <li class="now">FOC<small>torque control</small></li>
+          <li>QDD actuator<small>quasi-direct drive</small></li>
+          <li>1-DOF teleop<small>two actuators</small></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -146,12 +335,12 @@
   <section>
     <div class="wrap">
       <h2><span class="num">04</span>Lessons for Rev B</h2>
-      <ul class="lessons">
-        <li>Use net-ties for true Kelvin connections on every current-sense tap.</li>
-        <li>Check every footprint's pinout against the exact part number that will be ordered.</li>
-        <li>Check the netlist for single-pin nets and pins marked NC that carry signals.</li>
-        <li>Better reflow temperature control, plus inspecting fine-pitch QFP joints before power-up.</li>
-        <li>Add test points on the reference, gate and sense nets.</li>
+      <ul class="lessons2">
+        <li><b>Kelvin taps</b>Net-ties on every current-sense connection</li>
+        <li><b>Pinouts</b>Check every footprint against the exact part number</li>
+        <li><b>Netlist checks</b>Look for single-pin nets and NC pins that carry signals</li>
+        <li><b>Reflow</b>Better temperature control, and inspect the QFP before power-up</li>
+        <li><b>Test points</b>On the reference, gate and sense nets</li>
       </ul>
       <a class="back" href="../">← Back to portfolio</a>
     </div>
