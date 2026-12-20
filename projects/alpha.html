@@ -51,7 +51,7 @@
   <section id="design">
     <div class="wrap">
       <h2><span class="num">01</span>Design</h2>
-      <p>I want to use Alpha as a joint driver later, so I put a real-time MCU, a gate driver and current sensing on every phase on one board.</p>
+      <p>A real-time MCU, a gate driver and current sensing on every phase, all on one board.</p>
       <figure>
         <svg class="dg" viewBox="0 0 960 360" role="img" aria-label="Block diagram: the F280025C MCU sends 6 PWM signals to the DRV8323 gate driver, which drives three MOSFET half-bridges and the motor. Shunt currents and the AS5600 encoder angle are fed back to the MCU.">
           <defs>
@@ -320,14 +320,8 @@
       </div>
 
       <div class="stage next" id="next">
-        <h3>Next: FOC → force-feedback teleop</h3>
-        <p>Next I'll try encoder-based FOC. The steps after that are plans for now.</p>
-        <ol class="road">
-          <li class="done">Alpha v1<small>driver works</small></li>
-          <li class="now">FOC<small>torque control</small></li>
-          <li>QDD actuator<small>planned</small></li>
-          <li>1-DOF teleop<small>planned</small></li>
-        </ol>
+        <h3>Next: field-oriented control</h3>
+        <p>Encoder-based FOC is the next step.</p>
       </div>
     </div>
   </section>
