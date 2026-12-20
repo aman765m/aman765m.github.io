@@ -25,9 +25,9 @@
     <div class="wrap">
       <div class="kicker">Project · Hardware + firmware</div>
       <h1>Alpha: a 3-phase BLDC motor driver</h1>
-      <p class="muted" style="font-size:1.1rem;max-width:720px">Designed from a blank schematic, reflowed on a DIY hotplate, and brought up one fault at a time. It now spins a motor open-loop with calibrated phase-current sensing.</p>
+      <p class="muted" style="font-size:1.1rem;max-width:720px">My first motor driver board, and a work in progress. It spins a motor open-loop and reads phase currents. Closed-loop control isn't done yet.</p>
       <div class="glance">
-        <div><h4>My role</h4><p>Everything: schematic, layout, assembly, firmware and tools</p></div>
+        <div><h4>What I did</h4><p>Schematic, layout, hand assembly and bring-up</p></div>
         <div><h4>Stack</h4><p>KiCad · C on TI C2000 · Python · Code Composer Studio</p></div>
         <div><h4>Status</h4><p>Open-loop six-step running. Field-oriented control is next.</p></div>
       </div>
@@ -51,7 +51,7 @@
   <section id="design">
     <div class="wrap">
       <h2><span class="num">01</span>Design</h2>
-      <p>Alpha will drive one joint of a force-feedback actuator. That needs a real-time MCU, a proper gate driver and current sensing on every phase, all on one compact board.</p>
+      <p>I want to use Alpha as a joint driver later, so I put a real-time MCU, a gate driver and current sensing on every phase on one board.</p>
       <figure>
         <svg class="dg" viewBox="0 0 960 360" role="img" aria-label="Block diagram: the F280025C MCU sends 6 PWM signals to the DRV8323 gate driver, which drives three MOSFET half-bridges and the motor. Shunt currents and the AS5600 encoder angle are fed back to the MCU.">
           <defs>
@@ -179,7 +179,7 @@
 
       <div class="stage">
         <h3>First signs of life</h3>
-        <p>The LED blinked from Code Composer Studio. When JTAG later stopped answering, I worked around it instead of waiting:</p>
+        <p>The LED blinked from Code Composer Studio. When JTAG stopped working, I switched to loading programs over UART:</p>
         <div class="flow">
           <div><b>JTAG drops out</b><span>debug link unreliable</span></div><i>→</i>
           <div class="hl"><b>ROM SCI boot</b><span>load over UART instead</span></div><i>→</i>
@@ -204,7 +204,7 @@
 
       <div class="stage">
         <h3>Chasing faults</h3>
-        <p>I fixed them one at a time: form a hypothesis, measure, change one thing.</p>
+        <p>Several were my own design mistakes. Most are patched by hand, and the real fix is a board respin.</p>
         <div class="bugs">
           <div class="bugc"><h4>Dry QFP joints</h4><dl>
             <dt class="sy">Symptom</dt><dd>Crystal starts only sometimes, erratic ADC, an LED that lit only when I pressed the chip</dd>
@@ -217,7 +217,7 @@
           <div class="bugc"><h4>nFAULT on every low-side turn-on</h4><dl>
             <dt class="sy">Symptom</dt><dd>Gate driver shuts down</dd>
             <dt class="ca">Cause</dt><dd>0 Ω sense links left unpopulated, so the sense inputs floated</dd>
-            <dt class="fx">Fix</dt><dd>Fitted the links</dd></dl></div>
+            <dt class="fx">Fix</dt><dd>Bridged the links by hand</dd></dl></div>
           <div class="bugc"><h4>Floating ADC reference</h4><dl>
             <dt class="sy">Symptom</dt><dd>ADC returns the same value on every channel</dd>
             <dt class="ca">Cause</dt><dd>VREFLO not tied to GND</dd>
@@ -278,7 +278,7 @@
         <p>The ADC samples at the PWM center, and the ISR runs at 20 kHz. When I checked the readings against a meter, the three phases disagreed. The sense taps on the PCB are <b>not Kelvin-connected</b>, so each phase also measures some copper:</p>
         <figure>
           <svg class="dg" viewBox="0 0 960 210" role="img" aria-label="Comparison: a Kelvin connection taps right at the shunt pads; the as-built board taps further along the copper, adding a per-phase copper resistance to the measurement.">
-            <text class="t" x="240" y="28">Kelvin tap (intended)</text>
+            <text class="t" x="240" y="28">Kelvin tap (correct)</text>
             <text class="t" x="720" y="28">As built</text>
             <path d="M480 15V195" stroke="#ebe7de" stroke-width="2"/>
             <!-- left -->
@@ -310,7 +310,7 @@
             <text class="s" x="860" y="120">held step, 8% duty</text>
           </svg>
         </figure>
-        <p>A per-phase gain calibration brought them back in line.</p>
+        <p>A per-phase gain calibration in software compensates for now. The proper fix is in the next revision.</p>
         <div class="stats">
           <div class="stat"><b>20 kHz</b><span>current sampling, synced to PWM</span></div>
           <div class="stat"><b>±0.16 A</b><span>phase-current sum error at ~2.2 A</span></div>
@@ -321,12 +321,12 @@
 
       <div class="stage next" id="next">
         <h3>Next: FOC → force-feedback teleop</h3>
-        <p>I'll use encoder-based FOC rather than sensorless, because a joint has to hold torque at zero speed.</p>
+        <p>Next I'll try encoder-based FOC. The steps after that are plans for now.</p>
         <ol class="road">
           <li class="done">Alpha v1<small>driver works</small></li>
           <li class="now">FOC<small>torque control</small></li>
-          <li>QDD actuator<small>quasi-direct drive</small></li>
-          <li>1-DOF teleop<small>two actuators</small></li>
+          <li>QDD actuator<small>planned</small></li>
+          <li>1-DOF teleop<small>planned</small></li>
         </ol>
       </div>
     </div>
