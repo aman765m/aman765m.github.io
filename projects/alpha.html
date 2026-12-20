@@ -27,8 +27,8 @@
       <h1>Alpha: a 3-phase BLDC motor driver, from schematic to spinning motor</h1>
       <p class="muted" style="font-size:1.1rem;max-width:720px">I designed this board from a blank schematic, assembled it by hand on a hotplate I built myself, and brought it up one fault at a time. The motor now spins under open-loop six-step commutation, with phase currents sampled at 20 kHz. The next step is field-oriented control.</p>
       <figure>
-        <img src="../assets/img/alpha-iso.webp" alt="3D render of the Alpha PCB">
-        <figcaption>KiCad 3D render of the board (not every part has a 3D model).</figcaption>
+        <img src="../assets/img/alpha-board-top.webp" alt="The assembled Alpha v1.0 motor driver board with its XT30 power connector and JTAG ribbon cable">
+        <figcaption>Alpha v1.0, fully assembled.</figcaption>
       </figure>
     </div>
   </header>
@@ -50,7 +50,10 @@
           <img src="../assets/img/alpha-top.webp" alt="Top view render of the Alpha PCB">
           <figcaption>Top view: MCU and LVDS transceivers on the left, gate driver in the middle, power stage and shunts on the right.</figcaption>
         </figure>
-        <!--MEDIA:design-->
+        <figure>
+          <img src="../assets/img/alpha-board-back.webp" alt="Back of the assembled Alpha board showing the Alpha v1.0 logo">
+          <figcaption>The back of the finished board.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -58,9 +61,23 @@
   <section id="build">
     <div class="wrap">
       <h2><span class="num">02</span>Fabrication &amp; assembly</h2>
-      <p>The bare PCBs were fabricated, and I assembled the board myself. For reflow I built a DIY hotplate: a household electric iron for heat, a temperature sensor for feedback, and an Arduino switching a relay to follow a solder-paste profile.</p>
+      <p>The bare PCBs were fabricated, and I assembled the board myself. For reflow I built a DIY hotplate: an upturned household electric iron for heat, a temperature sensor for feedback, and an Arduino switching a relay to follow a solder-paste profile.</p>
+      <p>I assembled the board in two passes. The first pass was the logic section (MCU, gate driver, regulators), so I could power it up and program it before committing the power parts. The second pass added the MOSFETs, shunts and bulk capacitors.</p>
+      <div class="grid3">
+        <figure>
+          <video class="portrait" controls muted playsinline preload="none" poster="../assets/img/alpha-reflow-1.webp"><source src="../assets/video/alpha-reflow-1.mp4" type="video/mp4"></video>
+          <figcaption>Pass 1: reflowing the logic section on the hotplate (8× speed). The relay module in front switches the iron.</figcaption>
+        </figure>
+        <figure>
+          <img class="portrait" src="../assets/img/alpha-paste.webp" alt="Alpha board with the logic section soldered and solder paste on the power-stage pads">
+          <figcaption>The logic section done, with paste on the power-stage pads for pass 2.</figcaption>
+        </figure>
+        <figure>
+          <video class="portrait" controls muted playsinline preload="none" poster="../assets/img/alpha-reflow-2.webp"><source src="../assets/video/alpha-reflow-2.mp4" type="video/mp4"></video>
+          <figcaption>Pass 2: the power stage and capacitors (8× speed).</figcaption>
+        </figure>
+      </div>
       <p>It worked, but not perfectly. A few joints on the MCU's fine-pitch QFP came out dry. That one flaw caused several of the "mystery" faults later in bring-up.</p>
-      <!--MEDIA:build-->
     </div>
   </section>
 
@@ -71,7 +88,20 @@
       <div class="stage">
         <h3>First signs of life</h3>
         <p>I set up TI's Code Composer Studio and C2000Ware, then got the user LED blinking. When the JTAG link later stopped answering, I didn't let it block progress. I used the chip's ROM <b>SCI (UART) boot mode</b> and wrote small Python tools to load programs into RAM over serial and to program flash through TI's flash kernel. Later I added a "soft entry" command, so a running program can jump back into the bootloader without pressing any buttons.</p>
-        <!--MEDIA:firstlife-->
+        <div class="grid3">
+          <figure>
+            <img class="portrait" src="../assets/img/alpha-first-power.webp" alt="Half-assembled Alpha board in helping hands with its status LED lit">
+            <figcaption>First power-up of the logic section.</figcaption>
+          </figure>
+          <figure>
+            <video class="portrait" controls muted playsinline preload="none" poster="../assets/img/alpha-first-flash.webp"><source src="../assets/video/alpha-first-flash.mp4" type="video/mp4"></video>
+            <figcaption>First program loaded from Code Composer Studio, using the LaunchPad's XDS110 as the debug probe.</figcaption>
+          </figure>
+          <figure>
+            <video class="portrait" autoplay loop muted playsinline preload="metadata" poster="../assets/img/alpha-assembled.webp"><source src="../assets/video/alpha-assembled.mp4" type="video/mp4"></video>
+            <figcaption>The fully assembled board, still running the blink test after pass 2.</figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="stage">
@@ -94,7 +124,10 @@
       <div class="stage">
         <h3>Motor running: open-loop six-step</h3>
         <p>I wrote six-step commutation firmware: PWM on the high side with complementary switching, one low side held on, and the third phase floating. Commutation rate and duty cycle can be changed live over UART, and the motor spins as expected.</p>
-        <!--MEDIA:sixstep-->
+        <figure>
+          <video autoplay loop muted playsinline preload="metadata" poster="../assets/img/alpha-motor-openloop.webp"><source src="../assets/video/alpha-motor-openloop.mp4" type="video/mp4"></video>
+          <figcaption>A BLDC motor spinning under open-loop six-step commutation from Alpha.</figcaption>
+        </figure>
       </div>
 
       <div class="stage">
