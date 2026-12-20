@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aman Singh · Robotics &amp; Embedded Systems</title>
+  <meta name="description" content="Aman Singh: MS student at IIT Madras working on robotic manipulation of deformable objects. Hardware, embedded control and robotics projects.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23161b22'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23e3b341' font-family='monospace'>AS</text></svg>">
+</head>
+<body>
+  <nav class="top">
+    <div class="wrap">
+      <a class="brand" href="./">Aman Singh</a>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Robotics · Controls · Embedded hardware</div>
+      <h1>Aman Singh</h1>
+      <p class="lead">MS student at IIT Madras working on robotic manipulation of deformable objects. I like building the whole stack myself, from the PCB and firmware up to the controller.</p>
+      <div class="chips">
+        <span class="chip">PCB design (KiCad)</span>
+        <span class="chip">Motor control</span>
+        <span class="chip">TI C2000 firmware</span>
+        <span class="chip">Teleoperation</span>
+        <span class="chip">Data-driven control</span>
+        <span class="chip">Motion planning</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <h2><span class="num">01</span>About</h2>
+      <p>My MS research at IIT Madras is on manipulating deformable objects such as ropes and cloth, where the object's shape changes as you handle it. I'm also learning data-driven control, motion planning, reinforcement learning and classical control.</p>
+      <p>Outside the lab I design robot hardware from scratch. Right now that's <b>Alpha</b>, a BLDC motor driver I designed, assembled and brought up myself. It's the first part of a plan for force-feedback (bilateral) teleoperation: one actuator copies another, and each side feels the force on the other.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2><span class="num">02</span>Projects</h2>
+      <a class="card" href="projects/alpha.html">
+        <img src="assets/img/alpha-iso.webp" alt="3D render of the Alpha motor driver PCB">
+        <div class="body">
+          <div class="status">● IN PROGRESS · motor spinning, current sensing calibrated</div>
+          <h3>Alpha: 3-phase BLDC motor driver</h3>
+          <p class="muted">A 4-layer board built around a TI C2000 F280025C and a DRV8323 gate driver. I did the schematic, layout and hand assembly on a DIY hotplate, then brought it up from first blink to open-loop six-step commutation with calibrated phase-current sensing.</p>
+          <span class="more">Read the build story →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2><span class="num">03</span>Contact</h2>
+      <ul class="contact-list">
+        <li><span>Email</span><a href="mailto:aman765m@gmail.com">aman765m@gmail.com</a></li>
+        <li><span>GitHub</span><a href="https://github.com/aman765m">github.com/aman765m</a></li>
+        <!--LINKEDIN-->
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">© 2026 Aman Singh</div>
+  </footer>
+</body>
+</html>

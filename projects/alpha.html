@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpha: BLDC Motor Driver · Aman Singh</title>
+  <meta name="description" content="Alpha is a 3-phase BLDC motor driver built around a TI C2000 F280025C and a DRV8323, designed, assembled and brought up from scratch.">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23161b22'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23e3b341' font-family='monospace'>AS</text></svg>">
+</head>
+<body>
+  <nav class="top">
+    <div class="wrap">
+      <a class="brand" href="../">Aman Singh</a>
+      <div class="links">
+        <a href="#design">Design</a>
+        <a href="#build">Build</a>
+        <a href="#bringup">Bring-up</a>
+        <a href="#next">Next</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="proj-hero">
+    <div class="wrap">
+      <div class="kicker mono" style="color:var(--accent);font-size:.85rem;letter-spacing:.08em">PROJECT · HARDWARE + FIRMWARE</div>
+      <h1>Alpha: a 3-phase BLDC motor driver, from schematic to spinning motor</h1>
+      <p class="muted" style="font-size:1.1rem;max-width:720px">I designed this board from a blank schematic, assembled it by hand on a hotplate I built myself, and brought it up one fault at a time. The motor now spins under open-loop six-step commutation, with phase currents sampled at 20 kHz. The next step is field-oriented control.</p>
+      <figure>
+        <img src="../assets/img/alpha-iso.webp" alt="3D render of the Alpha PCB">
+        <figcaption>KiCad 3D render of the board (not every part has a 3D model).</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section id="design">
+    <div class="wrap">
+      <h2><span class="num">01</span>Design</h2>
+      <p>Alpha is meant to become the joint driver for a force-feedback actuator, so I wanted a real-time MCU, a proper gate driver and current sensing on every phase, all on one compact board.</p>
+      <table class="spec">
+        <tr><td>MCU</td><td>TI TMS320F280025C (C2000, 100 MHz, 64-pin LQFP)</td></tr>
+        <tr><td>Gate driver</td><td>TI DRV8323RH, hardware-configured: 6-PWM mode, built-in buck for the logic rail, three current-sense amplifiers</td></tr>
+        <tr><td>Power stage</td><td>6× NVTFS5C670NL MOSFETs, a 5 mΩ low-side shunt on each phase, reverse-battery protection FET</td></tr>
+        <tr><td>Sensing</td><td>Phase and bus voltage dividers, 3 phase currents, AS5600 magnetic encoder (analog + I²C)</td></tr>
+        <tr><td>Interfaces</td><td>JTAG, UART, I²C, and FSI over LVDS on an FPC connector (for linking several drivers)</td></tr>
+        <tr><td>PCB</td><td>4 layers, designed in KiCad</td></tr>
+      </table>
+      <div class="grid2">
+        <figure>
+          <img src="../assets/img/alpha-top.webp" alt="Top view render of the Alpha PCB">
+          <figcaption>Top view: MCU and LVDS transceivers on the left, gate driver in the middle, power stage and shunts on the right.</figcaption>
+        </figure>
+        <!--MEDIA:design-->
+      </div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <h2><span class="num">02</span>Fabrication &amp; assembly</h2>
+      <p>The bare PCBs were fabricated, and I assembled the board myself. For reflow I built a DIY hotplate: a household electric iron for heat, a temperature sensor for feedback, and an Arduino switching a relay to follow a solder-paste profile.</p>
+      <p>It worked, but not perfectly. A few joints on the MCU's fine-pitch QFP came out dry. That one flaw caused several of the "mystery" faults later in bring-up.</p>
+      <!--MEDIA:build-->
+    </div>
+  </section>
+
+  <section id="bringup">
+    <div class="wrap">
+      <h2><span class="num">03</span>Bring-up</h2>
+
+      <div class="stage">
+        <h3>First signs of life</h3>
+        <p>I set up TI's Code Composer Studio and C2000Ware, then got the user LED blinking. When the JTAG link later stopped answering, I didn't let it block progress. I used the chip's ROM <b>SCI (UART) boot mode</b> and wrote small Python tools to load programs into RAM over serial and to program flash through TI's flash kernel. Later I added a "soft entry" command, so a running program can jump back into the bootloader without pressing any buttons.</p>
+        <!--MEDIA:firstlife-->
+      </div>
+
+      <div class="stage">
+        <h3>Chasing faults</h3>
+        <p>Most of bring-up was methodical fault-finding: forming a hypothesis, measuring, and changing one thing at a time. The main issues:</p>
+        <div class="bug"><b>Dry QFP joints.</b> These caused an intermittent crystal, an ADC that gave erratic readings, and an LED that only lit when I pressed on the chip. <span class="fix">Fix: reflowing the whole MCU with flux.</span> The crystal then started 10 out of 10 times and the ADC read correctly.</div>
+        <div class="bug"><b>ESD clamp symbol error.</b> The signals on the RCLAMP0544 ESD clamps were routed to NC pins, which left JTAG, reset and UART open. <span class="fix">Fix: hand bridges across the clamps.</span></div>
+        <div class="bug"><b>Gate driver faulting on every low-side turn-on.</b> The 0 Ω links that tie the current-sense inputs to the shunts weren't populated, so the DRV8323's protection saw floating inputs and shut the gates off. <span class="fix">Fix: fitting the links.</span></div>
+        <div class="bug"><b>Floating ADC reference.</b> VREFLO wasn't connected to ground. <span class="fix">Fix: wiring it to GND and running the ADC from an external 3.3 V reference.</span></div>
+        <div class="bug"><b>Op-amp pinout mismatch.</b> The buffers that were fitted used a different pinout from the footprint. <span class="fix">Fix: bypassing them with jumpers.</span> The divider now feeds the ADC directly.</div>
+        <!--MEDIA:faults-->
+      </div>
+
+      <div class="stage">
+        <h3>Power stage &amp; PWM</h3>
+        <p>I tested each half-bridge on its own (high, low, Hi-Z) and confirmed all three switch cleanly with no faults. Then I set up 20 kHz center-aligned complementary PWM with 300 ns dead time. The gate driver's nFAULT line goes into an ePWM trip zone, so any fault shuts the PWM off in hardware within one cycle. I tested that trip by deliberately shorting nFAULT while the PWM was running.</p>
+        <!--MEDIA:pwm-->
+      </div>
+
+      <div class="stage">
+        <h3>Motor running: open-loop six-step</h3>
+        <p>I wrote six-step commutation firmware: PWM on the high side with complementary switching, one low side held on, and the third phase floating. Commutation rate and duty cycle can be changed live over UART, and the motor spins as expected.</p>
+        <!--MEDIA:sixstep-->
+      </div>
+
+      <div class="stage">
+        <h3>Phase current measurement</h3>
+        <p>Commutation and current sampling now run in an ADC interrupt at 20 kHz, triggered at the PWM center. When I compared the firmware readings against shunt voltages measured with a meter, the PCB's current-sense taps turned out <b>not to be Kelvin-connected</b>, so each phase picked up a different amount of copper resistance. I calibrated each phase separately, and the three phase currents now sum to within ±0.16 A at about 2.2 A.</p>
+        <!--MEDIA:current-->
+      </div>
+
+      <div class="stage next" id="next">
+        <h3>Next: field-oriented control → force-feedback teleop</h3>
+        <p>The next step is FOC, using the encoder rather than going sensorless, because a joint needs to hold torque at zero speed. After that the plan is a quasi-direct-drive actuator, then a pair of actuators for a 1-DOF bilateral teleoperation demo. Each side will run its own fast haptic loop, and a slower link will carry setpoints and forces between them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2><span class="num">04</span>Lessons for Rev B</h2>
+      <ul class="lessons">
+        <li>Use net-ties for true Kelvin connections on every current-sense tap.</li>
+        <li>Check every footprint's pinout against the exact part number that will be ordered.</li>
+        <li>Check the netlist for single-pin nets and pins marked NC that carry signals.</li>
+        <li>Better reflow temperature control, plus inspecting fine-pitch QFP joints before power-up.</li>
+        <li>Add test points on the reference, gate and sense nets.</li>
+      </ul>
+      <a class="back" href="../">← Back to portfolio</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">© 2026 Aman Singh</div>
+  </footer>
+</body>
+</html>
