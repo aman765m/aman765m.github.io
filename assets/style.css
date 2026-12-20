@@ -104,3 +104,10 @@ table.spec td:first-child { color: var(--muted); width: 32%; white-space: nowrap
 
 ul.lessons li { margin-bottom: .4rem; }
 .back { display: inline-block; margin-top: 1.5rem; color: var(--muted); font-size: .9rem; }
+
+/* earlier builds: video grid */
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+.vcard { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.vcard video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #000; border: 0; border-radius: 0; }
+.vcard h3 { font-size: 1.02rem; margin: .8rem 1rem .3rem; }
+.vcard p { font-size: .88rem; color: var(--muted); margin: 0 1rem 1rem; }
