@@ -252,3 +252,23 @@ ul.lessons li::marker { color: var(--accent); }
 .lessons2 li b { display: block; color: var(--accent-ink); font-size: .92rem; margin-bottom: .2rem; }
 .dg [text-anchor="start"] { text-anchor: start; }
 .dg [text-anchor="end"] { text-anchor: end; }
+
+/* v4: experience, education, image cards */
+.hero-media img.cut { width: 100%; display: block; border-radius: 22px; box-shadow: var(--shadow); background: #f3f1ec; }
+.xp { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem 1.6rem; box-shadow: var(--shadow); }
+.xp-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; }
+.xp h3 { margin: 0; font-size: 1.15rem; }
+.xp .org { color: var(--accent-ink); font-weight: 600; }
+.xp .when { color: var(--muted); font-size: .85rem; }
+.xp ul { margin: .8rem 0 .2rem; padding-left: 1.1rem; font-size: .93rem; }
+.xp li { margin-bottom: .3rem; }
+.xp li::marker { color: var(--accent); }
+.vcard > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #f3f1ec; }
+.vcard > img.contain { object-fit: contain; background: #fff; }
+.vcard .badge2 { display: inline-block; margin: .9rem 1.1rem 0; font-size: .72rem; font-weight: 700; color: #8a6a00; background: #fff4cc; border-radius: 999px; padding: .1rem .6rem; }
+.vcard .badge2 + h3 { margin-top: .4rem; }
+.vcard .links { margin: 0 1.1rem 1.1rem; font-size: .88rem; }
+.edu { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.edu li { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: .9rem 1.2rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; box-shadow: var(--shadow); }
+.edu b { font-size: 1rem; } .edu span { color: var(--muted); font-size: .88rem; }
+.edu .deg { display: block; color: var(--muted); font-size: .88rem; font-weight: 400; }

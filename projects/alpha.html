@@ -161,7 +161,7 @@
           <figcaption>Pass 1 reflow (8×). The relay is in front.</figcaption>
         </figure>
         <figure>
-          <img class="portrait" src="../assets/img/alpha-paste.webp" alt="Alpha board with the logic section soldered and solder paste on the power-stage pads">
+          <img class="portrait" style="object-fit:contain;background:#f3f1ec" src="../assets/img/alpha-paste.webp" alt="Alpha board with the logic section soldered and solder paste on the power-stage pads">
           <figcaption>Logic done, paste on for pass 2.</figcaption>
         </figure>
         <figure>
@@ -320,8 +320,11 @@
       </div>
 
       <div class="stage next" id="next">
-        <h3>Next: field-oriented control</h3>
-        <p>Encoder-based FOC is the next step.</p>
+        <h3>Next steps</h3>
+        <div class="flow">
+          <div class="hl"><b>Field-oriented control</b><span>encoder-based, next up</span></div>
+          <div><b>Linking boards over FSI <small style="color:var(--warn);font-weight:600">planned</small></b><span>The FSI-over-LVDS connector is there so several Alpha boards can share setpoints and data over a fast serial link and run as one system.</span></div>
+        </div>
       </div>
     </div>
   </section>

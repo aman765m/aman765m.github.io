@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aman Singh · Robotics</title>
-  <meta name="description" content="Aman Singh: MS student at IIT Madras working on robotic manipulation. Projects and small builds.">
+  <meta name="description" content="Aman Singh: MS student at IIT Madras working on robotic manipulation. Experience, projects and small builds.">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2312a08c'/><text x='50' y='66' font-size='46' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'>AS</text></svg>">
 </head>
@@ -13,9 +13,9 @@
     <div class="wrap">
       <a class="brand" href="./">Aman Singh</a>
       <div class="links">
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#minor">Smaller</a>
-        <a href="#tinkering">Tinkering</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
@@ -26,24 +26,44 @@
       <div>
         <div class="kicker">Robotics · IIT Madras</div>
         <h1 class="big">Aman <em>Singh</em></h1>
-        <p class="lead">MS student at IIT Madras, working on robotic manipulation.</p>
+        <p class="lead">MS student at IIT Madras, working on robotic manipulation. Previously an embedded software engineer at SEDEMAC Mechatronics.</p>
         <div class="btns">
           <a class="btn primary" href="#projects">See projects →</a>
-          <a class="btn" href="mailto:aman765m@gmail.com">Email me</a>
+          <a class="btn" href="mailto:aman765m@gmail.com">Email</a>
+          <a class="btn" href="https://github.com/aman765m">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/aman-singh-563692336">LinkedIn</a>
         </div>
       </div>
       <div class="hero-media">
-        <video autoplay loop muted playsinline preload="metadata" poster="assets/img/alpha-motor-openloop.webp"><source src="assets/video/alpha-motor-openloop.mp4" type="video/mp4"></video>
-        <span class="badge">Alpha driver spinning a BLDC motor</span>
+        <img class="cut" src="assets/img/alpha-board-top.webp" alt="The Alpha BLDC motor driver board">
       </div>
     </div>
   </header>
 
+  <section id="experience">
+    <div class="wrap">
+      <h2><span class="num">01</span>Experience</h2>
+      <div class="xp">
+        <div class="xp-head">
+          <div><h3>Embedded Software Engineer</h3><span class="org">SEDEMAC Mechatronics · Pune</span></div>
+          <span class="when"><!--XP-DATES--></span>
+        </div>
+        <ul>
+          <li>Board support packages for automotive engine control units and EV motor controllers: MCU abstraction layer, bare-metal scheduler, device drivers and the BSP–application interface.</li>
+          <li>Drivers for external ICs such as BLDC motor controllers, 3-phase H-bridge drivers, sensor signal conditioners and EEPROMs.</li>
+          <li>Low-level work on ARM (Renesas) and RISC-V (Infineon) MCUs: interrupts and exceptions, linker scripts and memory sections, persistent RAM and data flash.</li>
+          <li>Written to MISRA-C, within a formal development process.</li>
+        </ul>
+        <div class="tags"><span class="tag">Embedded C</span><span class="tag">MISRA-C</span><span class="tag">SPI · I²C · CAN</span><span class="tag">ADC · Timers · DMA</span><span class="tag">FreeRTOS</span></div>
+      </div>
+    </div>
+  </section>
+
   <section id="projects">
     <div class="wrap">
-      <h2><span class="num">01</span>Project</h2>
+      <h2><span class="num">02</span>Projects</h2>
       <a class="card" href="projects/alpha.html">
-        <img src="assets/img/alpha-board-hand.webp" alt="The assembled Alpha motor driver board held in hand">
+        <img src="assets/img/alpha-board-hand.webp" alt="The assembled Alpha motor driver board">
         <div class="body">
           <div class="status">● IN PROGRESS</div>
           <h3>Alpha: 3-phase BLDC motor driver</h3>
@@ -58,19 +78,40 @@
           <span class="more" style="margin-top:1rem">Read the build story →</span>
         </div>
       </a>
+      <div class="vgrid" style="margin-top:1.3rem">
+        <figure class="vcard">
+          <img class="contain" src="assets/img/interiit-rect.webp" alt="Plot of the logged drone position while flying a rectangle">
+          <span class="badge2">🥈 Silver medal</span>
+          <h3>Pluto drone challenge, Inter IIT Tech Meet 11.0</h3>
+          <p>Drona Aviation's challenge, done in a team of two. We flew Pluto mini-drones from a PC over Wi-Fi, using an overhead camera and ArUco markers for position and PID control to hover and fly a 2 m × 1 m rectangle. The plot shows the logged path. IIT Kanpur, Feb 2023.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">PID</span></div>
+          <p class="links"><a href="https://github.com/aman765m/Inter_IIT_23_task2_team27">Code on GitHub →</a></p>
+        </figure>
+        <figure class="vcard">
+          <img src="assets/img/bicopter-assembled.webp" alt="The assembled bicopter drone">
+          <h3>Bicopter drone</h3>
+          <p>A two-propeller drone that steers by tilting its rotors with servos. I designed the CAD model and my first custom PCB (Cypress PSoC 5 with IMU, GPS and RF), assembled it and wrote the sensor and actuator firmware. A PhD student handled the flight control. Jul 2021 – May 2022.</p>
+          <div class="tags"><span class="tag">PSoC 5</span><span class="tag">PCB design</span><span class="tag">CAD</span></div>
+        </figure>
+      </div>
     </div>
   </section>
 
   <section id="minor">
     <div class="wrap">
-      <h2><span class="num">02</span>Smaller projects</h2>
+      <h2><span class="num">03</span>Smaller projects</h2>
       <div class="vgrid">
         <figure class="vcard">
           <video controls muted preload="none" playsinline poster="assets/img/btp-pentagon.webp"><source src="assets/video/btp-pentagon.mp4" type="video/mp4"></video>
           <h3>Camera-based position estimation</h3>
-          <p>B.Tech project. A camera on a Raspberry Pi tracks image features to estimate 2D motion. I tested it with the camera mounted on a CNC, using the CNC's path as ground truth. The estimate (blue) drifts from the reference (red).</p>
-          <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">OpenCV</span><span class="tag">Python</span><span class="tag">MATLAB</span></div>
-          <p style="margin-top:.6rem"><a href="https://github.com/aman765m/BTP_Camera_based_position_estimation">Code on GitHub →</a></p>
+          <p>B.Tech project, Jan–Apr 2023. Velocity from optical flow with a camera on a Raspberry Pi 4B, fused with IMU data by a complementary filter. I tested it on a CNC, whose path gives the ground truth. The estimate (blue) drifts from the reference (red).</p>
+          <div class="tags"><span class="tag">Raspberry Pi</span><span class="tag">OpenCV</span><span class="tag">Python</span></div>
+          <p class="links"><a href="https://github.com/aman765m/BTP_Camera_based_position_estimation">Code on GitHub →</a></p>
+        </figure>
+        <figure class="vcard">
+          <h3>Switched reluctance motor</h3>
+          <p>Summer internship at IIT Palakkad Technology IHub Foundation, Jul–Aug 2021. I designed the motor's outer casing in Fusion 360 and ran ANSYS RMxprt simulations comparing magnetic configurations.</p>
+          <div class="tags"><span class="tag">Fusion 360</span><span class="tag">ANSYS RMxprt</span></div>
         </figure>
       </div>
     </div>
@@ -78,7 +119,7 @@
 
   <section id="tinkering">
     <div class="wrap">
-      <h2><span class="num">03</span>Tinkering</h2>
+      <h2><span class="num">04</span>Tinkering</h2>
       <p class="muted">Small things I put together during my B.Tech.</p>
       <div class="vgrid">
         <figure class="vcard">
@@ -110,15 +151,24 @@
     </div>
   </section>
 
+  <section id="education">
+    <div class="wrap">
+      <h2><span class="num">05</span>Education</h2>
+      <ul class="edu">
+        <li><b>IIT Madras<span class="deg">MS</span></b><span>in progress</span></li>
+        <li><b>IIT Palakkad<span class="deg">B.Tech, Electrical Engineering</span></b><span>2019 – 2023</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section id="contact">
     <div class="wrap">
       <div class="cta">
         <h2>Contact</h2>
-        
         <div class="btns">
           <a class="btn primary" href="mailto:aman765m@gmail.com">aman765m@gmail.com</a>
           <a class="btn" href="https://github.com/aman765m">GitHub</a>
-          <!--LINKEDIN-->
+          <a class="btn" href="https://www.linkedin.com/in/aman-singh-563692336">LinkedIn</a>
         </div>
       </div>
     </div>
